@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    container_name: farmastock-web
+    ports:
+      - "8081:80"
+    depends_on:
+      - api
+
+  api:
+    image: node:20-alpine
+    container_name: farmastock-api
+    working_dir: /data
+    volumes:
+      - ./db.json:/data/db.json
+    command: npx -y json-server@0.17.4 --watch db.json --host 0.0.0.0 --port 3000
+    ports:
+      - "3000:3000"

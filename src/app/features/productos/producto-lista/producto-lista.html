@@ -1,0 +1,90 @@
+<div class="contenedor">
+  <div class="encabezado">
+    <h2>Catálogo de productos</h2>
+    <button mat-flat-button (click)="abrirNuevo()">
+      <mat-icon>add</mat-icon> Nuevo Producto
+    </button>
+  </div>
+
+  <!-- Barra de filtros -->
+  <div class="filtros">
+    <mat-form-field appearance="outline" class="buscador">
+      <mat-label>Buscar por nombre o SKU</mat-label>
+      <input matInput [formControl]="busqueda" placeholder="Ej. paracetamol" />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Categoría</mat-label>
+      <mat-select [formControl]="categoria">
+        <mat-option value="">Todas</mat-option>
+        @for (c of categorias$ | async; track c.id) {
+          <mat-option [value]="c.nombre">{{ c.nombre }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-slide-toggle [formControl]="soloCriticos">Solo stock crítico</mat-slide-toggle>
+  </div>
+
+  <!-- Feedback visual mientras switchMap resuelve -->
+  <div class="progreso">
+    @if (cargando()) {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+  </div>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z2">
+    <ng-container matColumnDef="sku">
+      <th mat-header-cell *matHeaderCellDef>SKU</th>
+      <td mat-cell *matCellDef="let p">{{ p.sku }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="nombre">
+      <th mat-header-cell *matHeaderCellDef>Nombre</th>
+      <td mat-cell *matCellDef="let p">{{ p.nombre }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="categoria">
+      <th mat-header-cell *matHeaderCellDef>Categoría</th>
+      <td mat-cell *matCellDef="let p">{{ p.categoria }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="precioVenta">
+      <th mat-header-cell *matHeaderCellDef>Precio venta</th>
+      <td mat-cell *matCellDef="let p">S/ {{ p.precioVenta | number: '1.2-2' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="stock">
+      <th mat-header-cell *matHeaderCellDef>Stock (actual / mín.)</th>
+      <td mat-cell *matCellDef="let p">{{ p.stockActual }} / {{ p.stockMinimo }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="estado">
+      <th mat-header-cell *matHeaderCellDef>Estado</th>
+      <td mat-cell *matCellDef="let p">
+        <span class="badge" [class.critico]="esCritico(p)" [class.normal]="!esCritico(p)">
+          {{ esCritico(p) ? 'CRÍTICO' : 'NORMAL' }}
+        </span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef>Acciones</th>
+      <td mat-cell *matCellDef="let p">
+        <button mat-icon-button matTooltip="Editar" (click)="abrirEditar(p)">
+          <mat-icon>edit</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+    <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell sin-datos" [attr.colspan]="columnas.length">No se encontraron productos</td>
+    </tr>
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 20]" [pageSize]="5" showFirstLastButtons></mat-paginator>
+</div>

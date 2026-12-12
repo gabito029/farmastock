@@ -1,0 +1,199 @@
+{
+  "productos": [
+    {
+      "id": "101",
+      "sku": "MED-4821",
+      "nombre": "Paracetamol 500mg Caja x 20",
+      "categoria": "Analgésicos",
+      "costoCompra": 4.5,
+      "precioVenta": 8,
+      "stockActual": 12,
+      "stockMinimo": 20,
+      "esPerecedero": true,
+      "fechaVencimiento": "2027-08-15",
+      "activo": true
+    },
+    {
+      "id": "102",
+      "sku": "MED-1034",
+      "nombre": "Ibuprofeno 400mg Caja x 10",
+      "categoria": "Analgésicos",
+      "costoCompra": 3.2,
+      "precioVenta": 6.5,
+      "stockActual": 85,
+      "stockMinimo": 30,
+      "esPerecedero": true,
+      "fechaVencimiento": "2027-03-10",
+      "activo": true
+    },
+    {
+      "id": "103",
+      "sku": "MED-2210",
+      "nombre": "Naproxeno 550mg Caja x 10",
+      "categoria": "Analgésicos",
+      "costoCompra": 5.8,
+      "precioVenta": 11,
+      "stockActual": 40,
+      "stockMinimo": 15,
+      "esPerecedero": true,
+      "fechaVencimiento": "2027-11-30",
+      "activo": true
+    },
+    {
+      "id": "104",
+      "sku": "ANT-3301",
+      "nombre": "Amoxicilina 500mg Caja x 21",
+      "categoria": "Antibióticos",
+      "costoCompra": 9.9,
+      "precioVenta": 18,
+      "stockActual": 8,
+      "stockMinimo": 10,
+      "esPerecedero": true,
+      "fechaVencimiento": "2027-05-20",
+      "activo": true
+    },
+    {
+      "id": "105",
+      "sku": "ANT-3302",
+      "nombre": "Azitromicina 500mg Caja x 3",
+      "categoria": "Antibióticos",
+      "costoCompra": 12,
+      "precioVenta": 22.5,
+      "stockActual": 25,
+      "stockMinimo": 10,
+      "esPerecedero": true,
+      "fechaVencimiento": "2027-09-01",
+      "activo": true
+    },
+    {
+      "id": "106",
+      "sku": "GRI-4410",
+      "nombre": "Panadol Antigripal Caja x 12",
+      "categoria": "Antigripales",
+      "costoCompra": 7,
+      "precioVenta": 13,
+      "stockActual": 5,
+      "stockMinimo": 25,
+      "esPerecedero": true,
+      "fechaVencimiento": "2027-02-14",
+      "activo": true
+    },
+    {
+      "id": "107",
+      "sku": "GRI-4411",
+      "nombre": "Jarabe para la tos 120ml",
+      "categoria": "Antigripales",
+      "costoCompra": 8.5,
+      "precioVenta": 15.9,
+      "stockActual": 60,
+      "stockMinimo": 20,
+      "esPerecedero": true,
+      "fechaVencimiento": "2027-07-07",
+      "activo": true
+    },
+    {
+      "id": "108",
+      "sku": "VIT-5501",
+      "nombre": "Vitamina C 1g Tubo x 10",
+      "categoria": "Vitaminas",
+      "costoCompra": 6,
+      "precioVenta": 12,
+      "stockActual": 120,
+      "stockMinimo": 40,
+      "esPerecedero": true,
+      "fechaVencimiento": "2028-01-31",
+      "activo": true
+    },
+    {
+      "id": "109",
+      "sku": "VIT-5502",
+      "nombre": "Complejo B Frasco x 100",
+      "categoria": "Vitaminas",
+      "costoCompra": 15,
+      "precioVenta": 28,
+      "stockActual": 18,
+      "stockMinimo": 18,
+      "esPerecedero": true,
+      "fechaVencimiento": "2027-12-15",
+      "activo": true
+    },
+    {
+      "id": "110",
+      "sku": "CUI-6601",
+      "nombre": "Alcohol en gel 500ml",
+      "categoria": "Cuidado personal",
+      "costoCompra": 5,
+      "precioVenta": 9.5,
+      "stockActual": 75,
+      "stockMinimo": 30,
+      "esPerecedero": false,
+      "fechaVencimiento": null,
+      "activo": true
+    },
+    {
+      "id": "111",
+      "sku": "PAU-7701",
+      "nombre": "Gasas estériles 10x10 Paquete x 10",
+      "categoria": "Primeros auxilios",
+      "costoCompra": 2,
+      "precioVenta": 4,
+      "stockActual": 3,
+      "stockMinimo": 15,
+      "esPerecedero": false,
+      "fechaVencimiento": null,
+      "activo": true
+    },
+    {
+      "id": "112",
+      "sku": "PAU-7702",
+      "nombre": "Venda elástica 4 pulgadas",
+      "categoria": "Primeros auxilios",
+      "costoCompra": 3.5,
+      "precioVenta": 7,
+      "stockActual": 50,
+      "stockMinimo": 10,
+      "esPerecedero": false,
+      "fechaVencimiento": null,
+      "activo": true
+    },
+    {
+      "sku": "MED-9001",
+      "nombre": "Aspirina 100mg Cajax30",
+      "categoria": "Analgésicos",
+      "costoCompra": 3,
+      "precioVenta": 6,
+      "stockMinimo": 10,
+      "esPerecedero": false,
+      "fechaVencimiento": null,
+      "activo": true,
+      "stockActual": 0,
+      "id": "bkTvi_k"
+    }
+  ],
+  "categorias": [
+    {
+      "id": 1,
+      "nombre": "Analgésicos"
+    },
+    {
+      "id": 2,
+      "nombre": "Antibióticos"
+    },
+    {
+      "id": 3,
+      "nombre": "Antigripales"
+    },
+    {
+      "id": 4,
+      "nombre": "Vitaminas"
+    },
+    {
+      "id": 5,
+      "nombre": "Cuidado personal"
+    },
+    {
+      "id": 6,
+      "nombre": "Primeros auxilios"
+    }
+  ]
+}

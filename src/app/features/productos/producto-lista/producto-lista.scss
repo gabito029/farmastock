@@ -1,0 +1,12 @@
+.contenedor { padding: 24px; max-width: 1200px; margin: 0 auto; }
+.encabezado { display: flex; justify-content: space-between; align-items: center; }
+.filtros { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.buscador { flex: 1; min-width: 260px; }
+.progreso { height: 4px; }
+table { width: 100%; }
+.sin-datos { padding: 16px; text-align: center; color: #777; }
+.badge {
+  padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; color: #fff;
+  &.normal  { background: #2e7d32; }  // verde
+  &.critico { background: #c62828; }  // rojo
+}

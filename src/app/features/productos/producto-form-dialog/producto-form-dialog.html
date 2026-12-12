@@ -1,0 +1,91 @@
+<h2 mat-dialog-title>{{ esEdicion ? 'Editar Producto' : 'Nuevo Producto' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="formulario">
+
+    <!-- IDENTIFICACIÓN -->
+    <h3>Identificación</h3>
+    <div formGroupName="identificacion" class="fila">
+      <mat-form-field appearance="outline">
+        <mat-label>SKU</mat-label>
+        <input matInput formControlName="sku" placeholder="MED-0000" />
+        @if (sku.pending) { <mat-hint>Verificando disponibilidad...</mat-hint> }
+        @if (esEdicion) { <mat-hint>El SKU no se puede modificar</mat-hint> }
+        @if (sku.hasError('required')) { <mat-error>El SKU es obligatorio</mat-error> }
+        @if (sku.hasError('pattern')) { <mat-error>Formato inválido. Ejemplo: MED-0000</mat-error> }
+        @if (sku.hasError('skuDuplicado')) { <mat-error>Este SKU ya existe</mat-error> }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="ancho">
+        <mat-label>Nombre del producto</mat-label>
+        <input matInput formControlName="nombre" />
+        @if (nombre.hasError('required')) { <mat-error>El nombre es obligatorio</mat-error> }
+        @if (nombre.hasError('minlength')) { <mat-error>Mínimo 4 caracteres</mat-error> }
+        @if (nombre.hasError('maxlength')) { <mat-error>Máximo 80 caracteres</mat-error> }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Categoría</mat-label>
+        <mat-select formControlName="categoria">
+          @for (c of categorias$ | async; track c.id) {
+            <mat-option [value]="c.nombre">{{ c.nombre }}</mat-option>
+          }
+        </mat-select>
+        @if (categoria.hasError('required')) { <mat-error>Seleccione una categoría</mat-error> }
+      </mat-form-field>
+    </div>
+
+    <!-- PRECIOS Y RENTABILIDAD -->
+    <h3>Precios y rentabilidad</h3>
+    <div formGroupName="precios" class="fila">
+      <mat-form-field appearance="outline">
+        <mat-label>Costo de compra (S/)</mat-label>
+        <input matInput type="number" formControlName="costoCompra" />
+        @if (costoCompra.hasError('required')) { <mat-error>El costo es obligatorio</mat-error> }
+        @if (costoCompra.hasError('min')) { <mat-error>Debe ser mayor a 0</mat-error> }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Precio de venta (S/)</mat-label>
+        <input matInput type="number" formControlName="precioVenta" />
+        @if (precioVenta.hasError('required')) { <mat-error>El precio es obligatorio</mat-error> }
+        @if (precioVenta.hasError('min')) { <mat-error>Debe ser mayor a 0</mat-error> }
+      </mat-form-field>
+    </div>
+    @if (form.controls.precios.hasError('precioInvalido') && (precioVenta.touched || costoCompra.touched)) {
+      <p class="error-grupo">⚠ El precio de venta debe ser mayor al costo de compra</p>
+    }
+
+    <!-- CONTROL DE INVENTARIO -->
+    <h3>Control de inventario</h3>
+    <div formGroupName="inventario" class="fila">
+      <mat-form-field appearance="outline">
+        <mat-label>Stock mínimo</mat-label>
+        <input matInput type="number" formControlName="stockMinimo" />
+        @if (stockMinimo.hasError('required')) { <mat-error>El stock mínimo es obligatorio</mat-error> }
+        @if (stockMinimo.hasError('min') || stockMinimo.hasError('pattern')) {
+          <mat-error>Debe ser un entero positivo</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-slide-toggle formControlName="esPerecedero">¿Es producto perecedero?</mat-slide-toggle>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha de vencimiento</mat-label>
+        <input matInput type="date" formControlName="fechaVencimiento" />
+        @if (fechaVencimiento.hasError('required')) { <mat-error>Obligatoria para perecederos</mat-error> }
+      </mat-form-field>
+    </div>
+
+    @if (errorServidor()) {
+      <p class="error-grupo">{{ errorServidor() }}</p>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="intentarCerrar()">Cancelar</button>
+  <button mat-flat-button type="button" (click)="guardar()" [disabled]="guardando() || form.pending">
+    {{ esEdicion ? 'Actualizar Producto' : 'Guardar Producto' }}
+  </button>
+</mat-dialog-actions>
